@@ -1,0 +1,4 @@
+import { parse, spans } from '@/lib/md';
+const T = ({ s }: { s: string }) => <>{spans(s).map((x, i) => x.bold ? <b key={i}>{x.text}</b> : <span key={i}>{x.text}</span>)}</>;
+/** Draws a document. Text is only ever text: React escapes it, and there is no raw HTML. */
+export const Md = ({ text }: { text: string }) => <div className="sheetdoc">{parse(text).map((b, i) => b.kind === 'h' ? b.level === 1 ? <h2 key={i}><T s={b.text} /></h2> : <h3 key={i}><T s={b.text} /></h3> : b.kind === 'p' ? <p key={i}><T s={b.text} /></p> : b.kind === 'table' ? <div key={i} className="scrollx"><table><thead><tr>{b.rows[0].map((c, k) => <th key={k}><T s={c} /></th>)}</tr></thead><tbody>{b.rows.slice(1).map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}><T s={c} /></td>)}</tr>)}</tbody></table></div> : b.kind === 'ul' ? <ul key={i}>{b.items.map((t, k) => <li key={k}><T s={t} /></li>)}</ul> : <ol key={i}>{b.items.map((t, k) => <li key={k}><T s={t} /></li>)}</ol>)}</div>;

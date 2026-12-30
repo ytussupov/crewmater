@@ -1,0 +1,13 @@
+.setup.json
+setup.mjs
+Crewmater.command
+test
+update.mjs
+*.command
+.node
+brand
+_to_delete
+.update.tgz
+*.env
+
+employee
